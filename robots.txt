@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ender-lilies.3437579970.workers.dev/sitemap.xml
+Sitemap: https://endll.cc.cd/sitemap.xml

@@ -46,6 +46,30 @@
     sections.forEach((s) => navIO.observe(s));
   }
 
+  /* ---------------------------------------------------------- 移动端菜单 */
+  const burger = $('#navBurger');
+  if (burger && nav) {
+    const closeMenu = () => {
+      nav.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', '打开菜单');
+    };
+    burger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = nav.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    });
+    nav.querySelectorAll('.nav__links a').forEach((a) => a.addEventListener('click', closeMenu));
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('is-open') && !e.target.closest('.nav__links') && !e.target.closest('#navBurger')) {
+        closeMenu();
+      }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 760) closeMenu(); }, { passive: true });
+  }
+
   /* ---------------------------------------------------------- 逐段显现 */
   const revealEls = $$('[data-reveal]');
   if ('IntersectionObserver' in window && !reduceMotion) {
