@@ -1,0 +1,460 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>剧情 · 他们曾于这片土地生活 | 终焉之莉莉 同人应援站</title>
+<meta name="description" content="按时间顺序拼回《ENDER LILIES》的故事：古老民族之战、白教与三代白巫女、双生堡垒防御战、九位人造白巫女、以及三个结局。含完整剧透。">
+<meta name="theme-color" content="#080b12">
+<meta property="og:image" content="https://ender-lilies.pages.dev/assets/img/art/art-chapel.webp">
+<link rel="icon" href="assets/img/ui/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="canonical" href="https://ender-lilies.pages.dev/story.html">
+<meta property="og:url" content="https://ender-lilies.pages.dev/story.html">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<canvas id="petals" class="petals" aria-hidden="true"></canvas>
+
+<a class="skip-link" href="#chronicle">跳到正文</a>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="index.html">
+    <span class="nav__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2c1.6 3.2 3.3 5.2 5.6 6.4-1 2.3-2.9 4.1-5.6 5.4-2.7-1.3-4.6-3.1-5.6-5.4C8.7 7.2 10.4 5.2 12 2z"/><path d="M12 13.8V22"/></svg>
+    </span>
+    <span class="nav__word">终焉之莉莉</span>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="story.html" class="is-active">剧情</a>
+    <a href="archive.html">图鉴</a>
+    <a href="index.html#play">试炼</a>
+    <a href="index.html#gallery">画廊</a>
+  </nav>
+  <button class="nav__sound" id="soundToggle" type="button" aria-pressed="false" title="开启雨声（现场合成）">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 010 7"/><path class="wave" d="M19 6a8 8 0 010 12"/></svg>
+    <span>雨声</span>
+  </button>
+</header>
+<div class="scroll-bar" aria-hidden="true"><i id="scrollBar"></i></div>
+
+<main>
+
+<!-- ══════════════ 页首 ══════════════ -->
+<section class="page-hero">
+  <div class="page-hero__bg">
+    <img src="assets/img/art/art-chapel.webp" alt="石砌教堂墙前，白发的少女静静坐着" width="898" height="2000">
+  </div>
+  <div class="page-hero__inner">
+    <p class="page-hero__crumb"><a href="index.html">首页</a><i>/</i><span>剧情</span></p>
+    <h1 class="page-hero__title">他们曾于这片土地生活</h1>
+    <p class="page-hero__sub">The Story Behind the Rain</p>
+    <p class="page-hero__lead">
+      游戏用碎片讲完了一个国家如何被雨泡烂：墓碑上的名字、遗物的说明、Boss 倒地前的独白。
+      这里把这些散落的文本按时间顺序拼回去——<strong style="color:var(--gold)">下文含完整剧透</strong>，
+      想自己走一遍的话，请先别看。
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════ 年表 ══════════════ -->
+<section class="section" id="chronicle">
+  <header class="sec-head">
+    <p class="sec-head__num">01</p>
+    <h2 class="sec-head__title">年表 · 从战争到雨</h2>
+    <p class="sec-head__en">CHRONICLE</p>
+  </header>
+
+  <div class="chronicle">
+    <article class="chronicle__item" data-reveal>
+      <span class="chronicle__dot" aria-hidden="true"></span>
+      <p class="chronicle__era">很久以前</p>
+      <h3 class="chronicle__title">古老民族之战</h3>
+      <p class="chronicle__body">
+        边陲之国所在的土地原本属于<strong>古老民族</strong>。初代国王带着同伙入侵，
+        战争以侵略者胜利告终，初代国王成为这片土地的六位统治者之一，在这里建立了边陲之国，
+        并掳走了尚且年幼的<strong>黎明之白巫女宁菲莉雅</strong>。
+        残存的古老民族幸存者把自己变成了秽鬼，怀着无法实现的悲愿，一次次冲击这个国家。
+      </p>
+    </article>
+
+    <article class="chronicle__item" data-reveal>
+      <span class="chronicle__dot" aria-hidden="true"></span>
+      <p class="chronicle__era">契约</p>
+      <h3 class="chronicle__title">最后的战士 · 费林</h3>
+      <p class="chronicle__body">
+        古老民族能与巫女签订契约，化为不死的战士；巫女死后，契约印会代代相传，
+        直到这一血脉断绝。最后的战士<strong>费林</strong>——也就是日后守在莉莉身边的<strong>黑色骑士</strong>——
+        眼睁睁看着族人死尽、爱人倒下、被掳走的女儿有了别人的人生。
+        他本可以解脱，却选择留在一名失去记忆与言语的少女身旁。
+      </p>
+    </article>
+
+    <article class="chronicle__item" data-reveal>
+      <span class="chronicle__dot" aria-hidden="true"></span>
+      <p class="chronicle__era">约五十年前</p>
+      <h3 class="chronicle__title">白教诞生</h3>
+      <p class="chronicle__body">
+        秽鬼的冲击让国家陷入绝望，拥有净化之力的宁菲莉雅于是成了人们心里的依靠，
+        新的信仰<strong>白教</strong>由此建立：白教区接纳祷告，地下墓穴用于巫女修行，
+        授名的白巫女统领教会，<strong>守护者</strong>作为巫女的护卫。
+        只有初代国王知道——净化污秽的同时，污秽也在侵蚀着白巫女。
+      </p>
+    </article>
+
+    <article class="chronicle__item" data-reveal>
+      <span class="chronicle__dot" aria-hidden="true"></span>
+      <p class="chronicle__era">二代</p>
+      <h3 class="chronicle__title">风之白巫女与双生堡垒</h3>
+      <p class="chronicle__body">
+        宁菲莉雅的女儿接任风之白巫女，与<strong>老战士格落特</strong>等战士并肩击退了秽鬼大军，
+        建起固守尽头的<strong>双生堡垒</strong>，国家得以喘息。
+        但长年净化让她体弱多病，最终在女儿芙莉缇亚 14 岁生日那天，承受不住痛苦而自我了断。
+      </p>
+    </article>
+
+    <article class="chronicle__item" data-reveal>
+      <span class="chronicle__dot" aria-hidden="true"></span>
+      <p class="chronicle__era">三代</p>
+      <h3 class="chronicle__title">泉之白巫女 · 芙莉缇亚</h3>
+      <p class="chronicle__body">
+        十四岁的芙莉缇亚继任，怀着「这样的我也能帮上大家」的卑微愿望走上祭坛。
+        她遇见了魔术协会的天才少女<strong>伊莱恩</strong>，那是后者第一位也是唯一一位朋友；
+        她的守护者是<strong>西丽亚</strong>。同一时期，异端者<strong>法腾</strong>在国王资助下进入禁忌领域，
+        研究出能让秽鬼保持意识的方法——<strong>不死士兵</strong>由此诞生。
+      </p>
+    </article>
+
+    <article class="chronicle__item" data-reveal>
+      <span class="chronicle__dot" aria-hidden="true"></span>
+      <p class="chronicle__era">决战</p>
+      <h3 class="chronicle__title">双生堡垒防御战</h3>
+      <p class="chronicle__body">
+        骑士长<strong>尤利乌斯</strong>、狂骑士<strong>狼</strong>、老战士<strong>格落特</strong>，
+        以及所有的堡垒守卫都自愿化为了不死骑士，与芙莉缇亚、西丽亚、伊莱恩一同直面如山岳般的秽鬼之王。
+        战争漫长到把不死者的精神都磨碎了。芙莉缇亚以自己的行动能力为代价净化了秽鬼之王，
+        从此右手开始渐渐不能动。
+      </p>
+    </article>
+
+    <article class="chronicle__item" data-reveal>
+      <span class="chronicle__dot" aria-hidden="true"></span>
+      <p class="chronicle__era">之后</p>
+      <h3 class="chronicle__title">九位人造白巫女</h3>
+      <p class="chronicle__body">
+        法腾做出了九位年幼的人造白巫女。芙莉缇亚给了她们全部的爱，也让她们叫自己母亲。
+        她开始想要为自己、为孩子争一条路：托伊莱恩修复宝具、用碎片做护身符、
+        还欠着一幅没画完的画。而国王与白教想要的，始终是「容器」。
+      </p>
+    </article>
+
+    <article class="chronicle__item" data-reveal>
+      <span class="chronicle__dot" aria-hidden="true"></span>
+      <p class="chronicle__era">终焉</p>
+      <h3 class="chronicle__title">仪式失败 · 雨落</h3>
+      <p class="chronicle__body">
+        在芙莉缇亚失去意识的时候，人们举行了一场把污秽转移到幼年白巫女身上的仪式。
+        她拒绝了——或者仪式本身失败了。无论如何，污秽从地底涌上来，死亡从天而降。
+        孩子们或逃走、或被带走，散落在这片土地的各个角落，<strong>没有一个活下来</strong>，
+        除了那位不会说话的最小的一位。
+      </p>
+    </article>
+
+    <article class="chronicle__item" data-reveal>
+      <span class="chronicle__dot" aria-hidden="true"></span>
+      <p class="chronicle__era">现在</p>
+      <h3 class="chronicle__title">她在教区醒来</h3>
+      <p class="chronicle__body">
+        不知过了多久，白教区的深处，一名少女睁开了眼。她失去了记忆，也失去了声音。
+        一位黑衣的骑士静静守望着她，说：「跟上来。」——这就是你在游戏里看到的第一幕。
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════════ 势力 ══════════════ -->
+<section class="section" id="factions">
+  <header class="sec-head">
+    <p class="sec-head__num">02</p>
+    <h2 class="sec-head__title">六方势力</h2>
+    <p class="sec-head__en">FACTIONS</p>
+  </header>
+  <p class="sec-intro" data-reveal>
+    这片土地上没有纯粹的恶人，只有各自以为在救人的人。<br>
+    你打过的每一个 Boss，生前都属于下面的某一栏。
+  </p>
+
+  <div class="factions">
+    <article class="faction" data-reveal>
+      <p class="faction__en">White Parish</p>
+      <h3>白教</h3>
+      <p>以白教区收容祷告，以地下墓穴作为白巫女修行之地。授名的白巫女统领教会，守护者为其护卫。第三代白巫女没有子嗣，才有了法腾的人造白巫女。</p>
+    </article>
+    <article class="faction" data-reveal>
+      <p class="faction__en">Immortal Knights</p>
+      <h3>不死骑士团</h3>
+      <p>以双生堡垒为据点。防御战中自愿化为不死战士，肉体不灭、精神却先碎了。骑士长尤利乌斯、狂骑士狼、老战士格落特皆在此列。</p>
+    </article>
+    <article class="faction" data-reveal>
+      <p class="faction__en">Shadow</p>
+      <h3>暗部</h3>
+      <p>国家的阴暗面，一生见不到光的执行者。<strong>海尼尔</strong>是执行部队的头目，把妹妹的孩子尤利乌斯抚养成人，最后在地牢刑场为白巫女断后。</p>
+    </article>
+    <article class="faction" data-reveal>
+      <p class="faction__en">Magic Society</p>
+      <h3>魔术协会</h3>
+      <p>位于魔女森林地下的魔术师组织，与白教合作讨伐秽者。封闭、排外，有三条禁忌：不许研究古代咒术、不许对内使用预言、不许泄露情报给他国。<strong>伊莱恩</strong>出身于此。</p>
+    </article>
+    <article class="faction" data-reveal>
+      <p class="faction__en">State Magicians</p>
+      <h3>国家魔术师团</h3>
+      <p>由被协会放逐的禁忌研究者组成，深入禁区研究秽者，成果是不死士兵与融合士兵。<strong>法腾</strong>在这里失去了恋人迷瑞尔，也在这里造出了九个女儿。</p>
+    </article>
+    <article class="faction" data-reveal>
+      <p class="faction__en">The Ancient</p>
+      <h3>古老民族</h3>
+      <p>这片大陆的原住民，能与巫女缔约、掌握着净化与无数古代遗物。被侵略后几近灭族，剩下的化为秽鬼。遗物上那些陌生的纹样，都是他们留下的。</p>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════════ 三位核心 ══════════════ -->
+<section class="section" id="cores">
+  <header class="sec-head">
+    <p class="sec-head__num">03</p>
+    <h2 class="sec-head__title">三个人的因果</h2>
+    <p class="sec-head__en">THREE LIVES</p>
+  </header>
+
+  <div class="cores">
+    <article class="core" data-reveal>
+      <p class="core__role">泉之白巫女 · 母亲</p>
+      <h3>芙莉缇亚</h3>
+      <p class="core__en">Fretia</p>
+      <p>
+        十四岁那年，她接过母亲的位子，只为一句「这样的我也能帮上大家」。
+        她净化了伊莱恩的母亲，交到了此生唯一的朋友；她给了西丽德希望，也能和人人畏惧的狼说上话。
+        可没有人问过她想不想活。直到她有了九个孩子，她才第一次想要为自己争一条路——
+        而命运没给她这个时间。
+      </p>
+      <p class="core__q">「是吗？我已经没用了吗。」</p>
+    </article>
+
+    <article class="core" data-reveal>
+      <p class="core__role">黑色骑士 · 最后的古老民族</p>
+      <h3>费林</h3>
+      <p class="core__en">Faelin / Umbral Knight</p>
+      <p>
+        他失去过一切：家园、爱人、女儿，甚至自己的身体。
+        从困顿中解脱后，眼前只剩下契约仅存的血脉——一个失去记忆的少女。
+        他没能把剑刺向那个孩子，于是选择陪她走完这条路，替她斩开荆棘。
+        有人说，他是在她身上看见了同胞巫女的影子。
+      </p>
+      <p class="core__q">「跟紧我。别回头。」</p>
+    </article>
+
+    <article class="core" data-reveal>
+      <p class="core__role">无言的少女 · 第九位</p>
+      <h3>莉莉</h3>
+      <p class="core__en">Lily</p>
+      <p>
+        她不是「白巫女」，她是九个实验体里最小的那一个。
+        姐妹们各自逃向悬崖村、魔术协会、双生堡垒、地牢……都没有活下来。
+        她失去了记忆、失去了声音，却在旅途中一点点捡回别人的名字——
+        最后，她继承了「莉莉」这个名字本身。
+      </p>
+      <p class="core__q">「谢谢你一直陪着我。」</p>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════════ 结局 ══════════════ -->
+<section class="section" id="endings">
+  <header class="sec-head">
+    <p class="sec-head__num">04</p>
+    <h2 class="sec-head__title">三种终末</h2>
+    <p class="sec-head__en">ENDINGS</p>
+  </header>
+  <p class="sec-intro" data-reveal>
+    结局由「走到哪一步」决定，不由选项决定。<br>
+    想留给自己玩的话，下面三张卡点开才有字。
+  </p>
+
+  <div class="endings">
+    <article class="ending is-locked" data-ending>
+      <span class="ending__tag">ENDING A</span>
+      <h3>慈爱</h3>
+      <p class="ending__cond">分支 · 直接前往边陲之泉</p>
+      <p class="ending__body">
+        抵达长着两色鲜花的边陲之泉，泉之白巫女现身，抹去了少女身上的污秽。
+        受契约束缚的骑士留下「终会再见」的约定，走向自己的战场；
+        少女带着那句约定，离开了这片深渊。
+      </p>
+    </article>
+
+    <article class="ending is-locked" data-ending>
+      <span class="ending__tag">ENDING B</span>
+      <h3>旅途尽头</h3>
+      <p class="ending__cond">分支 · 不顾一切去救芙莉缇亚</p>
+      <p class="ending__body">
+        背负众人的愿望直面化为秽鬼之王的母亲。面对根源的污秽，少女的净化太无力了。
+        她依旧愿意陪着泉之白巫女一起坠入深渊——因为<strong>她们本就是一人</strong>。
+      </p>
+    </article>
+
+    <article class="ending is-locked" data-ending>
+      <span class="ending__tag">ENDING C</span>
+      <h3>黎明祷告</h3>
+      <p class="ending__cond">真结局 · 集齐石板并修复宝具</p>
+      <p class="ending__body">
+        回到最初的教区，在顶层净化守护者之长，在不会醒来的「莉莉」的房间里继承那个名字，
+        再带着古代石板与法腾的研究下到教堂地下，修好属于白巫女的宝具。
+        黎明的祷告引来命运的怜悯：少女净化了可悲的国度与命途多舛的母亲，众人终于得以安葬。
+        在这业已崩坏（Collapsed）的世界里，谢谢你陪我走到这里。
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════════ 影像 ══════════════ -->
+<section class="section" id="cg">
+  <header class="sec-head">
+    <p class="sec-head__num">05</p>
+    <h2 class="sec-head__title">影像</h2>
+    <p class="sec-head__en">MEMORIES</p>
+  </header>
+  <p class="sec-intro" data-reveal>
+    设定集「影像」章节收录的画面。游戏里这些镜头大多一闪而过，<br>
+    它们其实都是某个人最后一次回头看见的风景。
+  </p>
+  <div class="cgwall" id="cgWall"></div>
+</section>
+
+<!-- ══════════════ 设定集 ══════════════ -->
+<section class="section" id="book">
+  <header class="sec-head">
+    <p class="sec-head__num">06</p>
+    <h2 class="sec-head__title">设定集摘页</h2>
+    <p class="sec-head__en">ARTBOOK</p>
+  </header>
+  <p class="sec-intro" data-reveal>
+    从官方设定集里挑的几页：角色线稿、区域概念、应援插画。<br>
+    点击可以看大图。
+  </p>
+  <div class="bookstrip" id="bookStrip"></div>
+
+  <a class="xlink" href="archive.html">
+    去看看 26 个灵魂与 40 件遗物的图鉴
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div class="foot__brand">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2c1.6 3.2 3.3 5.2 5.6 6.4-1 2.3-2.9 4.1-5.6 5.4-2.7-1.3-4.6-3.1-5.6-5.4C8.7 7.2 10.4 5.2 12 2z"/><path d="M12 13.8V22"/></svg>
+      </span>
+      <p>终焉之莉莉 · 骑士寂夜<span>非商业同人应援站</span></p>
+    </div>
+    <div class="foot__law">
+      <p>
+        《ENDER LILIES: Quietus of the Knights》及其角色、图像、名称等一切权利
+        均归 <b>Binary Haze Interactive</b> / <b>Adglobe</b> / <b>Live Wire</b> 所有，
+        原创音乐由 <b>Mili</b> 创作。
+      </p>
+      <p>
+        本站为非盈利、非官方的同人粉丝作品，仅供个人学习与娱乐使用。
+        剧情整理参考了官方中文文本表、官方设定集与玩家 @岁月不暮 的剧情补完帖，
+        其中含推测部分，与官方设定可能存在出入。
+      </p>
+    </div>
+    <div class="foot__meta">
+      <p><span>PAGE</span> 剧情</p>
+      <p><span>SPOILER</span> 全篇剧透</p>
+      <p><span>YEAR</span> <span id="year">2026</span></p>
+    </div>
+  </div>
+  <p class="foot__rain" aria-hidden="true">雨、白百合、以及没有醒来的人。</p>
+</footer>
+
+<!-- OST 播放器（全站共用） -->
+<div class="ost" id="ost">
+  <button class="ost__fab" id="ostFab" type="button" aria-label="打开音乐播放器" aria-expanded="false">
+    <img src="assets/audio/cover.webp" alt="">
+  </button>
+  <div class="ost__panel" id="ostPanel" hidden>
+    <div class="ost__head">
+      <img src="assets/audio/cover.webp" alt="">
+      <div>
+        <p class="ost__label">OST · Mili · 全 50 首</p>
+        <p class="ost__title" id="ostTitle">—</p>
+      </div>
+      <button class="ost__close" id="ostClose" type="button" aria-label="收起">×</button>
+    </div>
+    <div class="ost__prog" id="ostProgWrap"><i id="ostProg"></i></div>
+    <div class="ost__row">
+      <span id="ostTime">0:00</span>
+      <div class="ost__ctrl">
+        <button id="ostPrev" type="button" aria-label="上一首">◀</button>
+        <button id="ostPlay" class="is-play" type="button" aria-label="播放">▶</button>
+        <button id="ostNext" type="button" aria-label="下一首">▶❙</button>
+      </div>
+      <span id="ostDur">0:00</span>
+    </div>
+    <div class="ost__extra">
+      <button class="ost__mode" id="ostMode" type="button">顺序播放</button>
+      <input class="ost__vol" id="ostVol" type="range" min="0" max="100" value="80" aria-label="音量">
+    </div>
+    <div class="ost__cats" id="ostCats"></div>
+    <label class="ost__search">
+      <input id="ostSearch" type="search" placeholder="搜索曲名…" autocomplete="off">
+    </label>
+    <ol class="ost__list" id="ostList"></ol>
+    <p class="ost__note">音乐版权归 Mili / Binary Haze 所有，仅作本地试听，请支持正版。</p>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看" hidden>
+  <button class="lightbox__close" type="button" data-lb-close aria-label="关闭">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="上一张">
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <figure class="lightbox__fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="下一张">
+    <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+
+<div class="videobox" id="videoBox" hidden>
+  <button class="videobox__close" id="vbClose" type="button" aria-label="关闭">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <figure>
+    <video id="vbVideo" playsinline muted loop preload="none"></video>
+    <img id="vbImg" alt="" hidden>
+    <figcaption>
+      <b id="vbTitle"></b>
+      <span id="vbDesc"></span>
+    </figcaption>
+  </figure>
+</div>
+
+<script src="assets/data/book.js"></script>
+<script src="assets/data/cg.js"></script>
+<script src="assets/data/ost.js"></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/player.js" defer></script>
+<script src="assets/js/story.js" defer></script>
+</body>
+</html>

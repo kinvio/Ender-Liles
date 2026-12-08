@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>图鉴 · 26 灵魂与 40 遗物 | 终焉之莉莉 同人应援站</title>
+<meta name="description" content="《ENDER LILIES》灵魂与遗物图鉴：26 个不死之灵、40 件遗物、10 处区域，文本与图标来自游戏解包数据。">
+<meta name="theme-color" content="#080b12">
+<meta property="og:image" content="https://ender-lilies.pages.dev/assets/img/art/art-priestess.webp">
+<link rel="icon" href="assets/img/ui/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="canonical" href="https://ender-lilies.pages.dev/archive.html">
+<meta property="og:url" content="https://ender-lilies.pages.dev/archive.html">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<canvas id="petals" class="petals" aria-hidden="true"></canvas>
+
+<a class="skip-link" href="#archive">跳到正文</a>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="index.html">
+    <span class="nav__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2c1.6 3.2 3.3 5.2 5.6 6.4-1 2.3-2.9 4.1-5.6 5.4-2.7-1.3-4.6-3.1-5.6-5.4C8.7 7.2 10.4 5.2 12 2z"/><path d="M12 13.8V22"/></svg>
+    </span>
+    <span class="nav__word">终焉之莉莉</span>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="story.html">剧情</a>
+    <a href="archive.html" class="is-active">图鉴</a>
+    <a href="index.html#play">试炼</a>
+    <a href="index.html#gallery">画廊</a>
+  </nav>
+  <button class="nav__sound" id="soundToggle" type="button" aria-pressed="false" title="开启雨声（现场合成）">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 010 7"/><path class="wave" d="M19 6a8 8 0 010 12"/></svg>
+    <span>雨声</span>
+  </button>
+</header>
+<div class="scroll-bar" aria-hidden="true"><i id="scrollBar"></i></div>
+
+<main>
+
+<section class="page-hero">
+  <div class="page-hero__bg">
+    <img src="assets/img/art/art-priestess.webp" alt="花丛与幽灵之间的白衣白巫女" width="1536" height="1024">
+  </div>
+  <div class="page-hero__inner">
+    <p class="page-hero__crumb"><a href="index.html">首页</a><i>/</i><span>图鉴</span></p>
+    <h1 class="page-hero__title">图鉴 · 被记住的东西</h1>
+    <p class="page-hero__sub">Spirits · Relics · Lands · Foes</p>
+    <p class="page-hero__lead">
+      26 个不死之灵、40 件遗物、10 处区域，以及 9 位堕秽英雄与 18 位秽者。<br>
+      名称、效果与说明文字取自游戏解包的中文文本表，图标取自游戏内贴图。
+    </p>
+  </div>
+</section>
+
+<section class="section" id="archive">
+  <div class="arc-tools">
+    <div class="tabs" role="tablist" aria-label="图鉴分类">
+      <button class="tab is-on" data-tab="spirits" role="tab" aria-selected="true">灵魂 <span data-count="spirits"></span></button>
+      <button class="tab" data-tab="passives" role="tab" aria-selected="false">遗物 <span data-count="passives"></span></button>
+      <button class="tab" data-tab="areas" role="tab" aria-selected="false">区域 <span data-count="areas"></span></button>
+      <button class="tab" data-tab="bosses" role="tab" aria-selected="false">敌人 <span data-count="bosses"></span></button>
+    </div>
+    <label class="arc-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input id="arcSearch" type="search" placeholder="搜索名称 / 效果…" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="arc-grid" id="arcGrid" aria-live="polite"></div>
+  <p class="arc-empty" id="arcEmpty" hidden>没有找到。换个词试试？</p>
+
+  <p class="arc-count" id="arcCount" style="margin-top:24px"></p>
+</section>
+
+<section class="section" id="notes">
+  <header class="sec-head">
+    <p class="sec-head__num">NOTE</p>
+    <h2 class="sec-head__title">关于这些数据</h2>
+    <p class="sec-head__en">ABOUT THE DATA</p>
+  </header>
+  <div class="facts">
+    <div class="fact">
+      <h3>灵魂</h3>
+      <p>共 26 个，其中 9 个是「堕秽英雄」——也就是你打过的 Boss。净化他们之后，他们的技能就归你了。效果描述里那句「同时按左右键可以边前进边攻击」是游戏原文。</p>
+    </div>
+    <div class="fact">
+      <h3>遗物</h3>
+      <p>共 40 件，来自解包的 <code>DT_Items_Passives</code>。名字都很朴素——「破损的音乐盒」「雪之花手镯」——但每一件的说明都在讲一个死掉的人。</p>
+    </div>
+    <div class="fact">
+      <h3>区域</h3>
+      <p>10 处官方区域名取自 <code>ST_AreaNames</code>。有些译名和中文官网页不一样（比如游戏内是「白教区」，网页上是「白色圣堂」），这里以游戏内为准。</p>
+    </div>
+  </div>
+  <a class="xlink" href="story.html">
+    这些名字背后的故事，在剧情页
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div class="foot__brand">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2c1.6 3.2 3.3 5.2 5.6 6.4-1 2.3-2.9 4.1-5.6 5.4-2.7-1.3-4.6-3.1-5.6-5.4C8.7 7.2 10.4 5.2 12 2z"/><path d="M12 13.8V22"/></svg>
+      </span>
+      <p>终焉之莉莉 · 骑士寂夜<span>非商业同人应援站</span></p>
+    </div>
+    <div class="foot__law">
+      <p>
+        《ENDER LILIES: Quietus of the Knights》及其角色、图像、名称等一切权利
+        均归 <b>Binary Haze Interactive</b> / <b>Adglobe</b> / <b>Live Wire</b> 所有，
+        原创音乐由 <b>Mili</b> 创作。
+      </p>
+      <p>
+        本站为非盈利、非官方的同人粉丝作品。图鉴数据来自游戏解包文本表与贴图，
+        版权归原权利方所有，此处仅作资料整理与学习用途。
+      </p>
+    </div>
+    <div class="foot__meta">
+      <p><span>PAGE</span> 图鉴</p>
+      <p><span>DATA</span> 游戏解包</p>
+      <p><span>YEAR</span> <span id="year">2026</span></p>
+    </div>
+  </div>
+  <p class="foot__rain" aria-hidden="true">雨、白百合、以及没有醒来的人。</p>
+</footer>
+
+<div class="ost" id="ost">
+  <button class="ost__fab" id="ostFab" type="button" aria-label="打开音乐播放器" aria-expanded="false">
+    <img src="assets/audio/cover.webp" alt="">
+  </button>
+  <div class="ost__panel" id="ostPanel" hidden>
+    <div class="ost__head">
+      <img src="assets/audio/cover.webp" alt="">
+      <div>
+        <p class="ost__label">OST · Mili · 全 50 首</p>
+        <p class="ost__title" id="ostTitle">—</p>
+      </div>
+      <button class="ost__close" id="ostClose" type="button" aria-label="收起">×</button>
+    </div>
+    <div class="ost__prog" id="ostProgWrap"><i id="ostProg"></i></div>
+    <div class="ost__row">
+      <span id="ostTime">0:00</span>
+      <div class="ost__ctrl">
+        <button id="ostPrev" type="button" aria-label="上一首">◀</button>
+        <button id="ostPlay" class="is-play" type="button" aria-label="播放">▶</button>
+        <button id="ostNext" type="button" aria-label="下一首">▶❙</button>
+      </div>
+      <span id="ostDur">0:00</span>
+    </div>
+    <div class="ost__extra">
+      <button class="ost__mode" id="ostMode" type="button">顺序播放</button>
+      <input class="ost__vol" id="ostVol" type="range" min="0" max="100" value="80" aria-label="音量">
+    </div>
+    <div class="ost__cats" id="ostCats"></div>
+    <label class="ost__search">
+      <input id="ostSearch" type="search" placeholder="搜索曲名…" autocomplete="off">
+    </label>
+    <ol class="ost__list" id="ostList"></ol>
+    <p class="ost__note">音乐版权归 Mili / Binary Haze 所有，仅作本地试听，请支持正版。</p>
+  </div>
+</div>
+
+<script src="assets/data/archive.js"></script>
+<script src="assets/data/bosses.js"></script>
+<script src="assets/data/ost.js"></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/player.js" defer></script>
+<script src="assets/js/archive.js" defer></script>
+</body>
+</html>

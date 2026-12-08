@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>终焉之莉莉 · 骑士寂夜 | ENDER LILIES 同人应援站</title>
+<meta name="description" content="《ENDER LILIES: Quietus of the Knights》非商业同人应援站：世界观梗概、骑士立绘、边陲之国旅程、雨中之祈小游戏与画廊。">
+<meta name="theme-color" content="#080b12">
+<meta property="og:title" content="终焉之莉莉 · 骑士寂夜 | 同人应援站">
+<meta property="og:description" content="雨没有停。所以，请为我祈祷。—— 非商业同人企划">
+<meta property="og:image" content="https://ender-lilies.pages.dev/assets/img/art/hero-bed.webp">
+<link rel="icon" href="assets/img/ui/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/ui/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="canonical" href="https://ender-lilies.pages.dev/">
+<meta property="og:url" content="https://ender-lilies.pages.dev/">
+</head>
+<body class="is-loading">
+
+<!-- 颗粒 / 暗角 / 雨幕 覆盖层 -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<canvas id="petals" class="petals" aria-hidden="true"></canvas>
+
+<a class="skip-link" href="#world">跳到正文</a>
+
+<!-- ══════════════ 导航 ══════════════ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top">
+    <span class="nav__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2c1.6 3.2 3.3 5.2 5.6 6.4-1 2.3-2.9 4.1-5.6 5.4-2.7-1.3-4.6-3.1-5.6-5.4C8.7 7.2 10.4 5.2 12 2z"/><path d="M12 13.8V22"/></svg>
+    </span>
+    <span class="nav__word">终焉之莉莉</span>
+  </a>
+
+  <nav class="nav__links" aria-label="主导航">
+    <a href="#world" data-nav>世界观</a>
+    <a href="story.html">剧情</a>
+    <a href="archive.html">图鉴</a>
+    <a href="#knights" data-nav>骑士</a>
+    <a href="#play" data-nav>试炼</a>
+    <a href="#gallery" data-nav>画廊</a>
+  </nav>
+
+  <button class="nav__sound" id="soundToggle" type="button" aria-pressed="false" title="开启雨声（现场合成，无音频文件）">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 010 7"/><path class="wave" d="M19 6a8 8 0 010 12"/></svg>
+    <span>雨声</span>
+  </button>
+</header>
+
+<div class="scroll-bar" aria-hidden="true"><i id="scrollBar"></i></div>
+
+<main>
+
+<!-- ══════════════ 首屏 ══════════════ -->
+<section class="hero" id="top">
+  <div class="hero__bg" data-parallax="0.18">
+    <img src="assets/img/art/hero-bed.webp" alt="躺在窗边床上的白发少女莉莉" width="2400" height="1350">
+  </div>
+  <div class="hero__veil"></div>
+  <div class="hero__rain" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <p class="hero__eyebrow"><span>FAN PROJECT</span><i></i><span>非商业同人企划</span></p>
+
+    <img class="hero__logo" src="assets/img/ui/logo.webp" width="2200" height="1356"
+         alt="ENDER LILIES · Quietus of the Knights" fetchpriority="high">
+
+    <h1 class="hero__title">终焉之莉莉<span class="hero__title-dot">·</span>骑士寂夜</h1>
+
+    <p class="hero__quote">「雨没有停。<br class="sp">所以，请为我祈祷。」</p>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#world">
+        <span>进入序章</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+      </a>
+      <a class="btn btn--ghost" href="#play">先玩小游戏</a>
+    </div>
+
+    <dl class="hero__stats">
+      <div><dt>26</dt><dd>不死之灵</dd></div>
+      <div><dt>10</dt><dd>边陲之地</dd></div>
+      <div><dt>03</dt><dd>终末结局</dd></div>
+    </dl>
+  </div>
+
+  <p class="hero__side" aria-hidden="true">END OF THE WORLD</p>
+  <div class="hero__cue" aria-hidden="true"><i></i>SCROLL</div>
+</section>
+
+<!-- ══════════════ 世界观 ══════════════ -->
+<section class="section story" id="world">
+  <header class="sec-head">
+    <p class="sec-head__num">01</p>
+    <h2 class="sec-head__title">雨落之时</h2>
+    <p class="sec-head__en">THE RAIN OF DEATH</p>
+  </header>
+
+  <div class="story__grid">
+    <figure class="story__art" data-reveal>
+      <img src="assets/img/art/art-chapel.webp" alt="石砌教堂墙前，白发的少女静静坐着" width="898" height="2000" loading="lazy">
+      <figcaption>「她还记得光的样子，尽管雨里已经没有了光。」</figcaption>
+    </figure>
+
+    <div class="story__text">
+      <p class="lead" data-reveal>
+        很久很久以前，有个名为<strong>边陲之国</strong>的地方。<br>
+        某一天，<strong>死亡之雨</strong>毫无预兆地从天而降。
+      </p>
+      <p data-reveal>
+        被雨淋过的生物不再死去，而是化作狂暴的活尸——<strong>秽鬼</strong>。
+        面对这场远远超出人类智慧的灾祸，王国束手无策，就这样被摧毁了。
+        雨始终没有停，仿佛一个没有尽头的诅咒。
+      </p>
+      <p data-reveal>
+        而在废墟世界的深处，大教堂之中，一名少女<strong>莉莉</strong>醒了过来。
+        唤醒她的，是一位自称来自异国的黑衣骑士。
+        她被告知：自己是<strong>白巫女</strong>，是唯一还能行使「净化」之仪的人。
+      </p>
+
+      <ol class="timeline">
+        <li data-reveal>
+          <b>雨降</b>
+          <span>天空裂开，被雨触及者不再死去，也不再是活人。</span>
+        </li>
+        <li data-reveal>
+          <b>国崩</b>
+          <span>骑士、祭司、国王——所有人都在雨里变成了同一个模样。</span>
+        </li>
+        <li data-reveal>
+          <b>苏醒</b>
+          <span>教堂深处，白巫女睁开眼。世界已经不认识她了。</span>
+        </li>
+        <li data-reveal>
+          <b>净化</b>
+          <span>她无法挥剑，却能为亡者祈祷。祈祷，便是她唯一的武器。</span>
+        </li>
+      </ol>
+
+      <blockquote class="pull" data-reveal>
+        这是一条通往终末的路，也是一条回家的路。
+        <cite>— 关于《ENDER LILIES》的基调</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <!-- 概念卡片 -->
+  <div class="concepts">
+    <article class="concept" data-reveal>
+      <span class="concept__ico" aria-hidden="true">☂</span>
+      <h3>死亡之雨</h3>
+      <p>笼罩边陲之国的诅咒之雨。它不带来死亡，而是把死亡变成一种停不下来的状态。</p>
+    </article>
+    <article class="concept" data-reveal>
+      <span class="concept__ico" aria-hidden="true">☠</span>
+      <h3>秽鬼</h3>
+      <p>被雨侵蚀的存在。它们狂暴、不朽，曾经是村民、骑士、亲人。战斗即是为其解脱。</p>
+    </article>
+    <article class="concept" data-reveal>
+      <span class="concept__ico" aria-hidden="true">✟</span>
+      <h3>白巫女</h3>
+      <p>背负净化之责的少女。娇弱，没有战力，却是这个世界最后的一束光。</p>
+    </article>
+    <article class="concept" data-reveal>
+      <span class="concept__ico" aria-hidden="true">✧</span>
+      <h3>净化之仪</h3>
+      <p>莉莉的能力。净化秽鬼的灵魂，让它们从永恒的束缚里脱身——而后成为她的同伴。</p>
+    </article>
+    <article class="concept" data-reveal>
+      <span class="concept__ico" aria-hidden="true">⚔</span>
+      <h3>不死之灵 · 26</h3>
+      <p>被净化的骑士与野兽。战斗中可以自由切换六种力量，替不能战斗的少女挥剑。</p>
+    </article>
+    <article class="concept" data-reveal>
+      <span class="concept__ico" aria-hidden="true">◆</span>
+      <h3>残渣与遗物</h3>
+      <p>秽鬼留下的残渣可以强化灵魂；散落的遗物则悄悄改变旅途的可能性。</p>
+    </article>
+  </div>
+
+  <!-- 剧透揭示块 -->
+  <div class="spoiler" data-reveal>
+    <div class="spoiler__head">
+      <span class="spoiler__tag">SPOILER</span>
+      <p>一段关于「泉」与「巫女」的往事，含轻微剧透。</p>
+      <button class="spoiler__btn" id="spoilerBtn" type="button" aria-expanded="false">揭示</button>
+    </div>
+    <div class="spoiler__body" id="spoilerBody">
+      <p>
+        白巫女并非天然存在的存在。王国围绕「泉」建立起仪式，一代又一代的白巫女以自身为容器，
+        替这个国家承接雨中的污秽。艾莲曾是魔术协会的天才少女，被旁人的期待与孤独逼到悬崖边——
+        直到她遇见了泉之白巫女。那次相遇曾让她的孤独安静下来，而后来，也正是这份羁绊，
+        把她推向了与「拯救」截然相反的方向。
+      </p>
+      <p class="spoil-note">《ENDER LILIES》共有三种结局。此处不剧透终局，请亲自走到最后。</p>
+    </div>
+  </div>
+
+  <a class="xlink" href="story.html">
+    完整年表、六方势力、三个结局 —— 在剧情页
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+<!-- ══════════════ 骑士 ══════════════ -->
+<section class="section knights" id="knights">
+  <header class="sec-head">
+    <p class="sec-head__num">02</p>
+    <h2 class="sec-head__title">圣堂的骑士们</h2>
+    <p class="sec-head__en">QUIETUS OF THE KNIGHTS</p>
+  </header>
+  <p class="sec-intro" data-reveal>
+    他们本该长眠。是雨不肯放过他们。<br>
+    点击任意一位，听莉莉为他们念出的悼词。
+  </p>
+
+  <div class="char-grid">
+    <button class="char char--lead" data-char="lily" data-reveal>
+      <span class="char__glow" aria-hidden="true"></span>
+      <img src="assets/img/chars/lily.webp" alt="莉莉" width="313" height="661" loading="lazy">
+      <span class="char__meta"><b>莉莉</b><i>Lily · 白巫女</i></span>
+    </button>
+
+    <button class="char" data-char="umbral" data-reveal>
+      <span class="char__glow" aria-hidden="true"></span>
+      <img src="assets/img/chars/umbral.webp" alt="黑色骑士" width="777" height="916" loading="lazy">
+      <span class="char__meta"><b>黑色骑士</b><i>Umbral Knight</i></span>
+    </button>
+
+    <button class="char" data-char="eleine" data-reveal>
+      <span class="char__glow" aria-hidden="true"></span>
+      <img src="assets/img/chars/eleine.webp" alt="黑魔女伊莱恩" width="1139" height="1271" loading="lazy">
+      <span class="char__meta"><b>伊莱恩</b><i>Dark Witch Eleine</i></span>
+    </button>
+
+    <button class="char" data-char="siegrid" data-reveal>
+      <span class="char__glow" aria-hidden="true"></span>
+      <img src="assets/img/chars/siegrid.webp" alt="守护者西丽德" width="643" height="743" loading="lazy">
+      <span class="char__meta"><b>西丽德</b><i>Guardian Siegrid</i></span>
+    </button>
+
+    <button class="char" data-char="gerrod" data-reveal>
+      <span class="char__glow" aria-hidden="true"></span>
+      <img src="assets/img/chars/gerrod.webp" alt="长者战士格落特" width="1577" height="1180" loading="lazy">
+      <span class="char__meta"><b>格落特</b><i>Gerrod, the Elder Warrior</i></span>
+    </button>
+
+    <button class="char" data-char="julius" data-reveal>
+      <span class="char__glow" aria-hidden="true"></span>
+      <img src="assets/img/chars/julius.webp" alt="骑士长尤利乌斯" width="1476" height="861" loading="lazy">
+      <span class="char__meta"><b>尤利乌斯</b><i>Knight Captain Julius</i></span>
+    </button>
+
+    <button class="char" data-char="silva" data-reveal>
+      <span class="char__glow" aria-hidden="true"></span>
+      <img src="assets/img/chars/silva.webp" alt="守护者西丽亚" width="792" height="741" loading="lazy">
+      <span class="char__meta"><b>西丽亚</b><i>Guardian Silva</i></span>
+    </button>
+
+    <button class="char" data-char="hoenir" data-reveal>
+      <span class="char__glow" aria-hidden="true"></span>
+      <img src="assets/img/chars/hoenir.webp" alt="深渊守卫海尼尔" width="659" height="760" loading="lazy">
+      <span class="char__meta"><b>海尼尔</b><i>Hoenir</i></span>
+    </button>
+
+    <button class="char" data-char="knight2000" data-reveal>
+      <span class="char__glow" aria-hidden="true"></span>
+      <img src="assets/img/chars/knight2000.webp" alt="无名骑士" width="771" height="948" loading="lazy">
+      <span class="char__meta"><b>无名骑士</b><i>2000 Knight</i></span>
+    </button>
+  </div>
+
+  <p class="char-note">
+    <span class="dot dot--official"></span> 官方设定 + 剧情补完整理
+    <span class="dot dot--fan"></span> 同人补完（资料稀少，据立绘与氛围推写）
+  </p>
+</section>
+
+<!-- ══════════════ 旅程 ══════════════ -->
+<section class="section journey" id="journey">
+  <div class="journey__bg" aria-hidden="true">
+    <img src="assets/img/scene/church-atlas.webp" alt="" loading="lazy">
+    <img src="assets/img/scene/forest-atlas.webp" alt="" loading="lazy">
+    <img src="assets/img/scene/swamp-atlas.webp" alt="" loading="lazy">
+    <img src="assets/img/scene/castle-atlas.webp" alt="" loading="lazy">
+  </div>
+
+  <header class="sec-head">
+    <p class="sec-head__num">03</p>
+    <h2 class="sec-head__title">边陲之国 · 九处</h2>
+    <p class="sec-head__en">LAND'S END</p>
+  </header>
+  <p class="sec-intro" data-reveal>
+    从大教堂的彩窗出发，一路向王国的伤口深处走。<br>
+    每一处都曾有人生活过——现在只剩下会呼吸的沉默。
+  </p>
+
+  <ol class="path">
+    <li class="path__item" data-reveal style="--tone:#7fd1c9;--tone2:#1b3a45">
+      <span class="path__no">01</span>
+      <div class="path__body">
+        <h3>白教区 <i>White Parish</i></h3>
+        <p>故事的起点。彩窗仍在滤着没有温度的光。守护者西丽德在这里迎战到最后，被无尽的战斗磨成了狂气。</p>
+      </div>
+    </li>
+    <li class="path__item" data-reveal style="--tone:#c9a86a;--tone2:#3a2a18">
+      <span class="path__no">02</span>
+      <div class="path__body">
+        <h3>悬崖村 <i>Cliff Village</i></h3>
+        <p>老战士格落特的故乡。他从堡垒回来以后，村人开始害怕他。英雄最后守住的是一座没人要走的大桥。</p>
+      </div>
+    </li>
+    <li class="path__item" data-reveal style="--tone:#79a9c9;--tone2:#152b3d">
+      <span class="path__no">03</span>
+      <div class="path__body">
+        <h3>魔女森林 <i>Witch's Forest</i></h3>
+        <p>妖精之湖沉进了森林。湖底是魔术协会的所在，倒流的瀑布旁边，躺着另一位白巫女的遗体。</p>
+      </div>
+    </li>
+    <li class="path__item" data-reveal style="--tone:#9a7bc4;--tone2:#221a33">
+      <span class="path__no">04</span>
+      <div class="path__body">
+        <h3>地下墓穴 <i>Catacombs</i></h3>
+        <p>白巫女与守护者修行的地方，后来成了坟场。西丽亚带着幸存者退到这里，再也没能出去。</p>
+      </div>
+    </li>
+    <li class="path__item" data-reveal style="--tone:#c98a6a;--tone2:#3a2218">
+      <span class="path__no">05</span>
+      <div class="path__body">
+        <h3>双生堡垒 <i>Twin Fortress</i></h3>
+        <p>曾经安全的象征，如今是腐龙的巢。顶端的忏悔室里，狂骑士狼还在照看那片她说过喜欢的花田。</p>
+      </div>
+    </li>
+    <li class="path__item" data-reveal style="--tone:#7a7a8a;--tone2:#1a1a22">
+      <span class="path__no">06</span>
+      <div class="path__body">
+        <h3>地牢 <i>Oubliette</i></h3>
+        <p>毒刺、死水、还有藏在暗处的暗部执行人。深渊守卫海尼尔在这里替一位白巫女挡下了追兵。</p>
+      </div>
+    </li>
+    <li class="path__item" data-reveal style="--tone:#8a9ac9;--tone2:#1a2238">
+      <span class="path__no">07</span>
+      <div class="path__body">
+        <h3>边陲之都城 <i>End's Capital</i></h3>
+        <p>王座还在，王不在。骑士长尤利乌斯把剑抵在生父胸口，只为换他正眼看一下自己。</p>
+      </div>
+    </li>
+    <li class="path__item" data-reveal style="--tone:#8fb06a;--tone2:#22301a">
+      <span class="path__no">08</span>
+      <div class="path__body">
+        <h3>禁区 <i>Forbidden Zone</i></h3>
+        <p>污秽浓到不戴面具就无法呼吸。法腾与迷瑞尔最后的实验室在这里，实验台上还躺着白巫女。</p>
+      </div>
+    </li>
+    <li class="path__item" data-reveal style="--tone:#b08ac9;--tone2:#2a1833">
+      <span class="path__no">09</span>
+      <div class="path__body">
+        <h3>最深处 <i>The Abyss</i></h3>
+        <p>边陲之泉底下、根须相连的地方，也是死亡之雨的源头。所有答案都沉在这里。</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ══════════════ 小游戏 ══════════════ -->
+<section class="section play" id="play">
+  <header class="sec-head">
+    <p class="sec-head__num">04</p>
+    <h2 class="sec-head__title">试炼 · 三场</h2>
+    <p class="sec-head__en">TRIALS</p>
+  </header>
+  <p class="sec-intro" data-reveal>
+    莉莉不能挥剑，但她可以祈祷。<br>
+    三个用本站素材做的小东西——手残也没关系，这只是个同人站。
+  </p>
+
+  <!-- 游戏一 -->
+  <article class="game" data-reveal>
+    <div class="game__head">
+      <div>
+        <h3>雨中之祈 <i>Prayer in the Rain</i></h3>
+        <p class="game__sub">躲开秽雨 · 拾起白百合 · 蓄满圣光后释放净化</p>
+      </div>
+      <ul class="game__keys">
+        <li><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd></li>
+        <li>或拖动 / 移动鼠标</li>
+        <li><kbd>Space</kbd> 净化</li>
+      </ul>
+    </div>
+
+    <div class="game__stage" id="stage">
+      <canvas id="rainCanvas" aria-label="雨中之祈小游戏画面"></canvas>
+
+      <div class="hud">
+        <div class="hud__hp" id="hudHp" aria-label="圣光余量"></div>
+        <div class="hud__right">
+          <span class="hud__score"><b id="hudScore">0</b> <i>SCORE</i></span>
+          <span class="hud__time" id="hudTime">0.0s</span>
+        </div>
+      </div>
+
+      <div class="purify">
+        <div class="purify__bar"><i id="purifyFill"></i><span id="purifyTxt">圣光 0%</span></div>
+        <button class="btn btn--purify" id="purifyBtn" type="button" disabled>净 化</button>
+      </div>
+
+      <div class="overlay" id="rainOverlay">
+        <div class="overlay__card">
+          <p class="overlay__tag">TRIAL 01</p>
+          <h4>雨中之祈</h4>
+          <p class="overlay__desc">
+            黑雨落下，白百合漂浮。撑过越久，雨越急。<br>
+            攒满圣光，就能让一小片天空安静下来。
+          </p>
+          <button class="btn btn--primary" id="rainStart" type="button">开始祈祷</button>
+          <p class="overlay__best">最佳记录 <b id="rainBest">—</b></p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 游戏二 -->
+  <article class="game" data-reveal>
+    <div class="game__head">
+      <div>
+        <h3>骑士的记忆 <i>Memory of Knights</i></h3>
+        <p class="game__sub">翻开卡片，记住他们的脸——他们值得被记住</p>
+      </div>
+      <ul class="game__keys">
+        <li>点击卡片翻开</li>
+        <li>8 张 · 4 对</li>
+        <li><button class="mini-link" id="memoryReset" type="button">重新开始</button></li>
+      </ul>
+    </div>
+
+    <div class="memory">
+      <div class="memory__board" id="memoryBoard" aria-label="记忆配对棋盘"></div>
+      <div class="memory__hud">
+        <span>步数 <b id="memMoves">0</b></span>
+        <span>用时 <b id="memTime">0.0s</b></span>
+        <span>最佳 <b id="memBest">—</b></span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 游戏三 -->
+  <article class="game" data-reveal>
+    <div class="game__head">
+      <div>
+        <h3>净化之律 <i>Hymn of Purification</i></h3>
+        <p class="game__sub">跟着八音盒的旋律按键，在判定线上把音符净化掉</p>
+      </div>
+      <ul class="game__keys">
+        <li><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd></li>
+        <li>或点击 / 触摸轨道</li>
+        <li>方向盘也能用</li>
+      </ul>
+    </div>
+
+    <div class="rhythm" id="rhythmStage">
+      <canvas id="rhythmCanvas" aria-label="净化之律节奏游戏画面"></canvas>
+      <div class="rhythm__hud">
+        <div class="rhythm__combo" id="rhCombo">0 COMBO</div>
+        <div class="rhythm__score">
+          <span id="rhScore">0</span>
+          <small>准度 <span id="rhAcc">—</span></small>
+        </div>
+      </div>
+      <div class="rhythm__judge" id="rhJudge"></div>
+
+      <div class="overlay" id="rhOverlay">
+        <div class="overlay__card">
+          <p class="overlay__tag">TRIAL 03</p>
+          <h4>净化之律</h4>
+          <p class="overlay__desc">
+            曲子由浏览器现场合成——这个站里没有音频文件。<br>
+            四个键对应四条轨道，看准判定线按下去。
+          </p>
+          <button class="btn btn--primary" id="rhStart" type="button">开始演奏</button>
+          <p class="overlay__best" id="rhBest">最佳 —</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ══════════════ 画廊 ══════════════ -->
+<section class="section gallery" id="gallery">
+  <header class="sec-head">
+    <p class="sec-head__num">05</p>
+    <h2 class="sec-head__title">画廊 · 莉莉的午后</h2>
+    <p class="sec-head__en">GALLERY</p>
+  </header>
+  <p class="sec-intro" data-reveal>
+    正传之外的一些莉莉。窗边、床边、唱片机旁——<br>
+    如果雨一定要下，至少让她在画里晒到太阳。
+  </p>
+
+  <div class="gal">
+    <figure class="gal__item" data-src="assets/img/art/art-priestess.webp" data-cap="白巫女 · 玫瑰与幽灵们">
+      <img src="assets/img/art/art-priestess.webp" alt="花丛与幽灵之间的白衣白巫女" loading="lazy">
+      <figcaption>白巫女</figcaption>
+    </figure>
+    <figure class="gal__item gal__item--wide" data-src="assets/img/art/art-blossom.webp" data-cap="窗边的午后 · 蝴蝶与阳光">
+      <img src="assets/img/art/art-blossom.webp" alt="趴在床上的莉莉，蓝蝴蝶" loading="lazy">
+      <figcaption>窗边的午后</figcaption>
+    </figure>
+    <figure class="gal__item" data-src="assets/img/art/art-alley.webp" data-cap="巷口的莉莉 · 兜帽与百合">
+      <img src="assets/img/art/art-alley.webp" alt="戴兜帽坐在巷口花丛边的莉莉" loading="lazy">
+      <figcaption>巷口</figcaption>
+    </figure>
+    <figure class="gal__item" data-src="assets/img/art/art-music.webp" data-cap="戴上耳机 · 「音乐把我连起来了」">
+      <img src="assets/img/art/art-music.webp" alt="戴耳机趴在床上的莉莉" loading="lazy">
+      <figcaption>戴上耳机</figcaption>
+    </figure>
+    <figure class="gal__item" data-src="assets/img/art/art-morning.webp" data-cap="清晨 · 蓝色房间">
+      <img src="assets/img/art/art-morning.webp" alt="清晨蓝色房间里的莉莉" loading="lazy">
+      <figcaption>清晨</figcaption>
+    </figure>
+    <figure class="gal__item gal__item--tall" data-src="assets/img/art/art-floor.webp" data-cap="地板上的莉莉 · 光与花">
+      <img src="assets/img/art/art-floor.webp" alt="地板上的莉莉与蓝蝴蝶" loading="lazy">
+      <figcaption>地板上的光</figcaption>
+    </figure>
+    <figure class="gal__item gal__item--wide" data-src="assets/img/art/hero-bed.webp" data-cap="首图 · 窗、床、白猫玩偶">
+      <img src="assets/img/art/hero-bed.webp" alt="首图，莉莉趴在床上" loading="lazy">
+      <figcaption>窗与床</figcaption>
+    </figure>
+    <figure class="gal__item" data-src="assets/img/stickers/sticker-clock.webp" data-cap="表情包 · 鹿角莉莉">
+      <img src="assets/img/stickers/sticker-clock.webp" alt="鹿角莉莉指着时钟" loading="lazy">
+      <figcaption>时间到了</figcaption>
+    </figure>
+    <figure class="gal__item" data-src="assets/img/stickers/sticker-trinket.webp" data-cap="小挂件 · 心形宝石">
+      <img src="assets/img/stickers/sticker-trinket.webp" alt="莉莉与心形宝石挂件" loading="lazy">
+      <figcaption>小挂件</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════ 页脚 ══════════════ -->
+<footer class="foot">
+  <div class="foot__inner">
+    <div class="foot__brand">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2c1.6 3.2 3.3 5.2 5.6 6.4-1 2.3-2.9 4.1-5.6 5.4-2.7-1.3-4.6-3.1-5.6-5.4C8.7 7.2 10.4 5.2 12 2z"/><path d="M12 13.8V22"/></svg>
+      </span>
+      <p>终焉之莉莉 · 骑士寂夜<span>非商业同人应援站</span></p>
+    </div>
+
+    <div class="foot__law">
+      <p>
+        《ENDER LILIES: Quietus of the Knights》及其角色、图像、名称等一切权利
+        均归 <b>Binary Haze Interactive</b> / <b>Adglobe</b> / <b>Live Wire</b> 所有，
+        原创音乐由 <b>Mili</b> 创作。
+      </p>
+      <p>
+        本站为非盈利、非官方的同人粉丝作品，仅供个人学习与娱乐使用，不用于任何商业用途。
+        站内图片素材来自官方 Fansite Kit 与站长个人收藏，如权利人提出要求，将立即删除。
+        站内文字为同人二次创作，与官方设定可能存在出入。
+      </p>
+    </div>
+
+    <div class="foot__meta">
+      <p><span>MAKE WITH</span> 对莉莉的爱</p>
+      <p><span>SOURCE</span> 官方设定 · 同人演绎</p>
+      <p><span>YEAR</span> <span id="year">2026</span></p>
+    </div>
+  </div>
+  <p class="foot__rain" aria-hidden="true">雨、白百合、以及没有醒来的人。</p>
+</footer>
+
+<!-- ══════════════ OST 播放器 ══════════════ -->
+<div class="ost" id="ost">
+  <button class="ost__fab" id="ostFab" type="button" aria-label="打开音乐播放器" aria-expanded="false">
+    <img src="assets/audio/cover.webp" alt="">
+  </button>
+  <div class="ost__panel" id="ostPanel" hidden>
+    <div class="ost__head">
+      <img src="assets/audio/cover.webp" alt="">
+      <div>
+        <p class="ost__label">OST · Mili · 全 50 首</p>
+        <p class="ost__title" id="ostTitle">—</p>
+      </div>
+      <button class="ost__close" id="ostClose" type="button" aria-label="收起">×</button>
+    </div>
+    <div class="ost__prog" id="ostProgWrap"><i id="ostProg"></i></div>
+    <div class="ost__row">
+      <span id="ostTime">0:00</span>
+      <div class="ost__ctrl">
+        <button id="ostPrev" type="button" aria-label="上一首">◀</button>
+        <button id="ostPlay" class="is-play" type="button" aria-label="播放">▶</button>
+        <button id="ostNext" type="button" aria-label="下一首">▶❙</button>
+      </div>
+      <span id="ostDur">0:00</span>
+    </div>
+    <div class="ost__extra">
+      <button class="ost__mode" id="ostMode" type="button">顺序播放</button>
+      <input class="ost__vol" id="ostVol" type="range" min="0" max="100" value="80" aria-label="音量">
+    </div>
+    <div class="ost__cats" id="ostCats"></div>
+    <label class="ost__search">
+      <input id="ostSearch" type="search" placeholder="搜索曲名…" autocomplete="off">
+    </label>
+    <ol class="ost__list" id="ostList"></ol>
+    <p class="ost__note">音乐版权归 Mili / Binary Haze 所有，仅作本地试听，请支持正版。</p>
+  </div>
+</div>
+
+<!-- ══════════════ 角色弹窗 ══════════════ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel">
+    <button class="modal__close" type="button" data-close aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal__art">
+      <span class="modal__halo" aria-hidden="true"></span>
+      <img id="modalImg" src="" alt="">
+    </div>
+    <div class="modal__text">
+      <p class="modal__role" id="modalRole"></p>
+      <h3 class="modal__name" id="modalName"></h3>
+      <p class="modal__en" id="modalEn"></p>
+      <blockquote class="modal__quote" id="modalQuote"></blockquote>
+      <p class="modal__lore" id="modalLore"></p>
+      <div class="modal__tags" id="modalTags"></div>
+      <p class="modal__src" id="modalSrc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 图片灯箱 ══════════════ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看" hidden>
+  <button class="lightbox__close" type="button" data-lb-close aria-label="关闭">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="上一张">
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <figure class="lightbox__fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="下一张">
+    <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+
+<script src="assets/data/ost.js"></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/player.js" defer></script>
+<script src="assets/js/games.js" defer></script>
+<script src="assets/js/rhythm.js" defer></script>
+</body>
+</html>
