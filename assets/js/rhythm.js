@@ -288,8 +288,13 @@
     }
   };
 
+  let stageVisible = true;
+  const kick = () => {
+    if (!raf && stageVisible) { lastFrame = 0; raf = requestAnimationFrame(loop); }
+  };
+
   const loop = (ts) => {
-    raf = requestAnimationFrame(loop);
+    raf = (state === 'playing' && stageVisible) ? requestAnimationFrame(loop) : 0;
     const dt = lastFrame ? Math.min(0.05, (ts - lastFrame) / 1000) : 0.016;
     lastFrame = ts;
 
@@ -354,7 +359,7 @@
     startAt = audio.currentTime + 0.25;
     scheduleMusic();
     lastFrame = 0;
-    if (!raf) raf = requestAnimationFrame(loop);
+    kick();
   };
 
   /* ---------- 输入 ---------- */
@@ -397,6 +402,14 @@
     const b = Number(localStorage.getItem(BEST_KEY) || 0);
     bestEl.textContent = b ? `最佳 ${b}` : '最佳 —';
   }
-  raf = requestAnimationFrame(loop);
+  kick();
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { stageVisible = e.isIntersecting; if (stageVisible) kick(); });
+    }, { threshold: 0.05 });
+    io.observe(stage);
+  }
+
   if (reduceMotion) { /* 仍然渲染，只是没有额外粒子 */ }
 })();

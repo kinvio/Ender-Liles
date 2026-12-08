@@ -144,7 +144,7 @@
       state = 'playing';
       overlay.classList.add('is-hidden');
       lastT = 0;
-      if (!rafId) rafId = requestAnimationFrame(loop);
+      kick();
     };
 
     const doPurify = () => {
@@ -311,8 +311,14 @@
     };
 
     /* ---------- 主循环 ---------- */
+    let stageVisible = true;
+    const kick = () => {
+      if (!rafId && stageVisible) { lastT = 0; rafId = requestAnimationFrame(loop); }
+    };
+
     const loop = (ts) => {
-      rafId = requestAnimationFrame(loop);
+      // 只有正在游玩时才持续跑；待机/结束时画完一帧就交还 CPU
+      rafId = (state === 'playing' && stageVisible) ? requestAnimationFrame(loop) : 0;
       if (!lastT) lastT = ts;
       let dt = (ts - lastT) / 1000;
       lastT = ts;
@@ -409,6 +415,13 @@
     };
 
     window.addEventListener('resize', resize, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { stageVisible = e.isIntersecting; if (stageVisible) kick(); });
+      }, { threshold: 0.05 });
+      io.observe(stage);
+    }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && state === 'playing') {
         state = 'over';
@@ -422,7 +435,7 @@
 
     resize();
     reset();
-    rafId = requestAnimationFrame(loop);
+    kick();
   }
 
   /* ══════════════════════════════════════════════════════════

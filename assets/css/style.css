@@ -6,7 +6,8 @@
 /* ---------- 字体 ---------- */
 @font-face{
   font-family:"LilyTitle";
-  src:url("../fonts/LilyTitle.ttf") format("truetype");
+  src:url("../fonts/LilyTitle-subset.woff2") format("woff2"),
+      url("../fonts/LilyTitle.ttf") format("truetype");
   font-weight:400;font-style:normal;font-display:swap;
 }
 
@@ -1578,4 +1579,31 @@ code{
   .hero__logo{width:min(520px,78vw)}
   .hero__stats{gap:18px}
   .hero__stats dt{font-size:19px}
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   性能：滚动渲染 + 移动端降级
+   ══════════════════════════════════════════════════════════ */
+
+/* 屏幕外的区块先不排版渲染，滚到时再算 */
+.section{
+  content-visibility:auto;
+  contain-intrinsic-size:900px;
+}
+.hero,.page-hero{content-visibility:auto}
+
+/* 移动端/低性能设备：关掉全屏混合与滤镜 */
+@media (max-width:760px){
+  .grain{animation:none;opacity:.035}
+  .nav.is-stuck{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,9,15,.94)}
+  .journey__bg{display:none}
+  .story__art::after{background:linear-gradient(180deg,transparent 62%,rgba(5,8,13,.9))}
+  .char img{filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+  .bosscard__art img{filter:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .grain{animation:none}
+  .journey__bg{display:none}
 }
